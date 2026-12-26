@@ -25,7 +25,7 @@ const season: Season = {
   startDate: '2025-05-15',
   endDate: '2026-05-15',
   status: 'ouverte',
-  openingBalance: 2364.85,
+  openingBalance: 1500.35,
 };
 
 let seq = 0;

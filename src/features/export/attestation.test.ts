@@ -3,7 +3,7 @@ import { formatEuro } from '../../shared/lib/format.ts';
 import { buildAttestationHtml, type AttestationParams } from './attestation.ts';
 
 const base: AttestationParams = {
-  clubName: 'Clermont Hockey Sub',
+  clubName: 'Club des Palmes',
   treasurer: 'Jean Trésorier',
   seasonLabel: '2025-2026',
   dateLabel: '6 juin 2026',
@@ -23,7 +23,7 @@ describe('buildAttestationHtml', () => {
 
   it('insère club, montant, saison et trésorier', () => {
     const html = buildAttestationHtml(base);
-    expect(html).toContain('Clermont Hockey Sub');
+    expect(html).toContain('Club des Palmes');
     expect(html).toContain('Alice Martin');
     expect(html).toContain('2025-2026');
     expect(html).toContain('Jean Trésorier');

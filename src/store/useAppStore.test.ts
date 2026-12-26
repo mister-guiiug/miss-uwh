@@ -100,16 +100,16 @@ describe('useAppStore', () => {
 
   it('generateFromRecurring crée une écriture depuis un modèle', () => {
     const rid = get().addRecurring({
-      label: 'Frais SG',
+      label: 'Frais bancaires',
       categoryCode: 'D12',
-      amount: 14.67,
+      amount: 12.47,
       method: 'prelevement',
     });
     const eid = get().generateFromRecurring(rid, '2025-10-10');
     const e = data().entries.find(x => x.id === eid)!;
     expect(e.categoryCode).toBe('D12');
     expect(e.sens).toBe('debit'); // déduit du sens de la catégorie
-    expect(e.amount).toBe(14.67);
+    expect(e.amount).toBe(12.47);
   });
 
   it('acknowledgeEntryVersion : la version rendue par le serveur, jamais en arrière', () => {

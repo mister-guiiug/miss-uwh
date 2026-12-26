@@ -3,7 +3,7 @@
  *
  * Les données d'un club ne se perdent pas : ces tests portent sur des
  * INSTANTANÉS RÉELS des versions antérieures — le jeu de données du club
- * Clermont Hockey Sub (26 écritures, 6 saisons, 2 événements, 2 récurrences,
+ * Club des Palmes (26 écritures, 6 saisons, 2 événements, 2 récurrences,
  * 2 adhérents, journal d'audit), tel que la v1 puis la v2 l'ont écrit dans
  * `miss-uwh:data`. Ils sont écrits AVANT la bascule vers
  * `dev-pwa-config/versioned-store` et doivent passer des deux côtés.
@@ -71,7 +71,7 @@ function realV1Snapshot(): Record<string, unknown> {
 function minimalV1Snapshot() {
   return {
     version: 1,
-    club: { name: 'Clermont Hockey Sub' },
+    club: { name: 'Club des Palmes' },
     seasons: [
       {
         id: 'sea_be775a20',
@@ -79,7 +79,7 @@ function minimalV1Snapshot() {
         startDate: '2025-09-01',
         endDate: '2026-08-31',
         status: 'ouverte',
-        openingBalance: 2364.85,
+        openingBalance: 1500.35,
       },
     ],
     activeSeasonId: 'sea_be775a20',
@@ -118,11 +118,11 @@ describe('contrat de persistance', () => {
 
   it('persiste puis relit fidèlement', () => {
     const data = realV2Snapshot();
-    data.club.name = 'Clermont Hockey Sub — test';
+    data.club.name = 'Club des Palmes — test';
     saveData(data);
 
     const reread = loadData();
-    expect(reread.club.name).toBe('Clermont Hockey Sub — test');
+    expect(reread.club.name).toBe('Club des Palmes — test');
     expect(reread.entries).toHaveLength(data.entries.length);
     expect(totalAmount(reread)).toBeCloseTo(totalAmount(data), 2);
   });
@@ -223,7 +223,7 @@ describe('invariant 1 — les données déjà en place', () => {
     // La donnée métier, elle, ne bouge pas.
     expect(data.entries[0]!.amount).toBe(160);
     expect(data.entries[0]!.label).toBe('Cotisation');
-    expect(data.seasons[0]!.openingBalance).toBe(2364.85);
+    expect(data.seasons[0]!.openingBalance).toBe(1500.35);
   });
 
   it('monte un instantané pré-versionné (sans champ `version`)', () => {

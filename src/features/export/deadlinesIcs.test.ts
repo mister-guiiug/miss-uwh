@@ -255,8 +255,8 @@ describe('buildDeadlinesIcs', () => {
 
 describe('deadlinesFileName', () => {
   it('club et saison sans accents ni espaces, et la nature traduite', () => {
-    expect(deadlinesFileName('Clermont Hockey Sub', '2025-2026', fr)).toBe(
-      'clermont-hockey-sub-2025-2026-echeances.ics'
+    expect(deadlinesFileName('Club des Palmes', '2025-2026', fr)).toBe(
+      'club-des-palmes-2025-2026-echeances.ics'
     );
     expect(deadlinesFileName('Club Élan', '2025/2026', en)).toBe(
       'club-elan-2025-2026-expiries.ics'

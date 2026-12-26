@@ -3,7 +3,7 @@
 -- `members.auth_id` avec le rôle admin_technique (cf. supabase/README.md).
 
 insert into clubs (id, name, affiliation)
-values ('00000000-0000-0000-0000-000000000001', 'Clermont Hockey Sub', 'FFESSM + AURA + OMS')
+values ('00000000-0000-0000-0000-000000000001', 'Mon club', 'FFESSM')
 on conflict do nothing;
 
 insert into categories (code, label, sens, kind, components) values
@@ -40,7 +40,7 @@ on conflict (code) do update set
   kind = excluded.kind, components = excluded.components;
 
 insert into seasons (club_id, label, start_date, end_date, opening_balance)
-values ('00000000-0000-0000-0000-000000000001', '2025-2026', '2025-05-15', '2026-05-15', 2364.85)
+values ('00000000-0000-0000-0000-000000000001', '2025-2026', '2025-09-01', '2026-08-31', 0)
 on conflict (club_id, label) do nothing;
 
 -- Après inscription du premier utilisateur via Supabase Auth, exécuter :

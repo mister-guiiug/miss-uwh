@@ -58,14 +58,14 @@ const entryRow: EntryRow = {
   date: '2025-09-10',
   label: 'HelloAsso inscriptions',
   sens: 'credit',
-  amount: '647.00', // numeric Postgres -> string côté client
+  amount: '620.00', // numeric Postgres -> string côté client
   method: 'helloasso',
   piece_ref: null,
   invoice_code: 'HelloAsso',
   observation: null,
   reconciled: false,
   event_id: null,
-  components: { adulte_plein: 647 },
+  components: { adulte_plein: 620 },
   created_at: '2025-09-10T08:00:00.000Z',
   created_by: 'u1',
   updated_at: '2025-09-10T08:00:00.000Z',
@@ -80,12 +80,12 @@ describe('rowToEntry', () => {
     const e = rowToEntry(entryRow);
     expect(e.seasonId).toBe('s1');
     expect(e.categoryCode).toBe('R1');
-    expect(e.amount).toBe(647); // string numeric -> number
+    expect(e.amount).toBe(620); // string numeric -> number
     expect(e.invoiceCode).toBe('HelloAsso');
     expect(e.pieceRef).toBeUndefined(); // null -> undefined
     expect(e.deletedAt).toBeUndefined();
     expect(e.createdAt).toBe(Date.parse('2025-09-10T08:00:00.000Z'));
-    expect(e.components).toEqual({ adulte_plein: 647 });
+    expect(e.components).toEqual({ adulte_plein: 620 });
     expect(e.attachments).toEqual([]);
   });
 });
@@ -118,8 +118,8 @@ const seasonRow: SeasonRow = {
   start_date: '2025-05-15',
   end_date: '2026-05-15',
   status: 'cloturee',
-  opening_balance: '2364.85',
-  closing_balance: '9390.46',
+  opening_balance: '1500.35',
+  closing_balance: '2480.15',
   locked_at: '2026-05-20T10:00:00.000Z',
   reopened_at: null,
   reopen_reason: null,
@@ -181,16 +181,16 @@ describe('entryPatchToRpc (p_patch de update_entry_checked)', () => {
 describe('saisons (round-trip)', () => {
   it('rowToSeason convertit montants et dates', () => {
     const s = rowToSeason(seasonRow);
-    expect(s.openingBalance).toBe(2364.85);
-    expect(s.closingBalance).toBe(9390.46);
+    expect(s.openingBalance).toBe(1500.35);
+    expect(s.closingBalance).toBe(2480.15);
     expect(s.status).toBe('cloturee');
     expect(s.lockedAt).toBe(Date.parse('2026-05-20T10:00:00.000Z'));
   });
 
   it('seasonToRow reconvertit en colonnes', () => {
     const row = seasonToRow(rowToSeason(seasonRow));
-    expect(row.opening_balance).toBe(2364.85);
-    expect(row.closing_balance).toBe(9390.46);
+    expect(row.opening_balance).toBe(1500.35);
+    expect(row.closing_balance).toBe(2480.15);
     expect(row.start_date).toBe('2025-05-15');
     expect(row.reopen_reason).toBeNull();
   });
@@ -216,9 +216,9 @@ describe('récurrences (round-trip)', () => {
   const row: RecurringRow = {
     id: 'r1',
     club_id: 'club-1',
-    label: 'Frais bancaires SG',
+    label: 'Frais bancaires',
     category_code: 'D12',
-    amount: '14.67', // numeric Postgres -> string
+    amount: '12.47', // numeric Postgres -> string
     method: 'prelevement',
   };
 
@@ -226,7 +226,7 @@ describe('récurrences (round-trip)', () => {
     const t = rowToRecurring(row);
     expect(t.id).toBe('r1');
     expect(t.categoryCode).toBe('D12');
-    expect(t.amount).toBe(14.67);
+    expect(t.amount).toBe(12.47);
     expect(t.method).toBe('prelevement');
   });
 
@@ -235,7 +235,7 @@ describe('récurrences (round-trip)', () => {
     expect(up.id).toBe('r1');
     expect(up.club_id).toBe('club-9');
     expect(up.category_code).toBe('D12');
-    expect(up.amount).toBe(14.67);
+    expect(up.amount).toBe(12.47);
   });
 });
 
@@ -382,15 +382,15 @@ describe('tournois / entraînements (round-trip)', () => {
     const row: TournamentRow = {
       id: 't1',
       season_id: 's1',
-      name: 'Tournoi des Arvernes',
+      name: 'Tournoi de printemps',
       date: '2026-02-04',
-      location: 'Coubertin',
+      location: 'Piscine municipale',
       status: 'prevu',
       event_id: null,
       notes: null,
     };
     const t = rowToTournament(row);
-    expect(t.name).toBe('Tournoi des Arvernes');
+    expect(t.name).toBe('Tournoi de printemps');
     expect(t.status).toBe('prevu');
     expect(t.eventId).toBeUndefined();
     const up = tournamentToUpsertRow(t);

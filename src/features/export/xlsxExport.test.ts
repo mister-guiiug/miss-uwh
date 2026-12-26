@@ -21,7 +21,7 @@ const season: Season = {
   startDate: '2025-05-15',
   endDate: '2026-05-15',
   status: 'ouverte',
-  openingBalance: 2364.85,
+  openingBalance: 1500.35,
 };
 
 let seq = 0;
@@ -81,10 +81,10 @@ const entries = CODES.map(code =>
 
 describe('exportWorkbookXlsx — classeur multi-feuilles', () => {
   const sheets = buildWorkbookSheets(
-    'Clermont Hockey Sub',
+    'Club des Palmes',
     season,
     [season],
-    [...entries, entry({ categoryCode: 'R1', sens: 'credit', amount: 647 })]
+    [...entries, entry({ categoryCode: 'R1', sens: 'credit', amount: 620 })]
   );
   const parts = readStoredZip(buildXlsx(sheets));
   const workbook = parts.get('xl/workbook.xml') ?? '';
@@ -123,8 +123,8 @@ describe('exportWorkbookXlsx — classeur multi-feuilles', () => {
 
   it('type réellement les montants et met les en-têtes en gras', () => {
     const compte = parts.get('xl/worksheets/sheet2.xml') ?? '';
-    // Solde courant final : 2364,85 + 647 + 100×3 recettes − 100×4 dépenses.
-    expect(compte).toContain('<v>2911.85</v>');
+    // Solde courant final : 1500,35 + 620 + 100×3 recettes − 100×4 dépenses.
+    expect(compte).toContain('<v>2020.35</v>');
     // Le style 1 (gras) n'est posé que sur la ligne 1 — l'en-tête.
     expect(compte).toContain('<c r="A1" s="1"');
     expect(compte).not.toContain('<c r="A2" s="1"');
