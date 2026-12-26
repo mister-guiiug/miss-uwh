@@ -29,7 +29,7 @@ const AUDIT_TS = new Date('2026-01-08T16:03:00').getTime();
 describe('montants', () => {
   it('formate un montant en euros à la française', () => {
     expect(lisible(formatEuro(1234.5))).toBe('1 234,50 €');
-    expect(lisible(formatEuro(2364.85))).toBe('2 364,85 €');
+    expect(lisible(formatEuro(1500.35))).toBe('1 500,35 €');
   });
 
   it('garde les espaces insécables du français (le montant ne se coupe pas)', () => {
@@ -37,12 +37,12 @@ describe('montants', () => {
   });
 
   it('honore le réglage `decimals` du club', () => {
-    expect(lisible(formatEuro(28341.5, 0))).toBe('28 342 €');
+    expect(lisible(formatEuro(12000.5, 0))).toBe('12 001 €');
     expect(lisible(formatEuro(14.6666, 3))).toBe('14,667 €');
   });
 
   it('applique la convention comptable du signe', () => {
-    expect(lisible(formatSignedEuro(1219.36))).toBe('+1 219,36 €');
+    expect(lisible(formatSignedEuro(1900.68))).toBe('+1 900,68 €');
     // U+2212 (signe moins), pas un trait d'union.
     expect(lisible(formatSignedEuro(-44))).toBe('−44,00 €');
     expect(lisible(formatSignedEuro(0))).toBe('0,00 €'); // un solde nul n'a pas de signe

@@ -58,7 +58,7 @@ describe('mapCompteRows', () => {
         'CREDIT',
         'SOLDE',
       ],
-      ['', '', 'ANCIEN SOLDE au 15/05/2025', '', '', '', '', 2364.85, 2364.85],
+      ['', '', 'ANCIEN SOLDE au 15/05/2025', '', '', '', '', 1500.35, 1500.35],
       [
         'R8 Divers 1',
         '2025-06-08 00:00:00',
@@ -67,8 +67,8 @@ describe('mapCompteRows', () => {
         'PRLV',
         '',
         '',
-        14.67,
-        2379.52,
+        12.47,
+        1512.82,
       ],
       [
         'D6 Stage J 1',
@@ -76,10 +76,10 @@ describe('mapCompteRows', () => {
         'resto CF D1+D2',
         '',
         'cheque',
-        'chq 0010739',
-        720,
+        'chq 0000123',
+        700,
         '',
-        1659.52,
+        812.82,
       ],
       [
         'ZZ Inconnu 1',
@@ -95,23 +95,23 @@ describe('mapCompteRows', () => {
       ['R1 Cotis. 6', '', 'ligne réservée', '', '', '', '', '', ''],
     ];
     const res = mapCompteRows(rows);
-    expect(res.openingBalance).toBe(2364.85);
+    expect(res.openingBalance).toBe(1500.35);
     expect(res.entries).toHaveLength(2);
 
     const [soutien, resto] = res.entries;
     expect(soutien).toMatchObject({
       categoryCode: 'R8',
       sens: 'credit',
-      amount: 14.67,
+      amount: 12.47,
       method: 'prelevement',
       date: '2025-06-08',
     });
     expect(resto).toMatchObject({
       categoryCode: 'D6',
       sens: 'debit',
-      amount: 720,
+      amount: 700,
       method: 'cheque',
-      pieceRef: 'chq 0010739',
+      pieceRef: 'chq 0000123',
     });
     expect(res.warnings.some(w => w.includes('ZZ Inconnu'))).toBe(true);
   });

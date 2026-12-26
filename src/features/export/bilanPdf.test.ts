@@ -25,7 +25,7 @@ const season: Season = {
   startDate: '2025-05-15',
   endDate: '2026-05-15',
   status: 'ouverte',
-  openingBalance: 2364.85,
+  openingBalance: 1500.35,
 };
 
 function line(p: Partial<BilanLine> & { code: string }): BilanLine {
@@ -69,7 +69,7 @@ const bilan: Bilan = {
     }),
     line({ code: 'D4', label: 'Matériel', sens: 'depense', total: 780.25 }),
   ],
-  reliquat: 2364.85,
+  reliquat: 1500.35,
   totalRecettesHorsReliquat: 4450,
   totalRecettes: 6814.85,
   totalDepenses: 2200.75,
@@ -84,7 +84,7 @@ const events: EventResult[] = [
     event: {
       id: 'e1',
       seasonId: 's1',
-      name: 'Tournoi des Arvernes',
+      name: 'Tournoi de printemps',
       kind: 'tournoi',
     },
     recettes: 1800,
@@ -95,7 +95,7 @@ const events: EventResult[] = [
 ];
 
 const input = {
-  clubName: 'Clermont Hockey Sub',
+  clubName: 'Club des Palmes',
   treasurer: 'Jean Trésorier',
   bilan,
   events,
@@ -111,7 +111,7 @@ describe('buildBilanPdfRows', () => {
     const rows = buildBilanPdfRows(input);
     const find = (label: string) => rows.find(r => r.label === label);
 
-    expect(find("Reliquat d'ouverture")?.value).toBe('2364,85 EUR');
+    expect(find("Reliquat d'ouverture")?.value).toBe('1500,35 EUR');
     expect(find('Trésorerie de clôture')?.value).toBe('4614,10 EUR');
     expect(find('Total recettes (hors reliquat)')?.value).toBe('4450,00 EUR');
     expect(find('Total recettes (reliquat inclus)')?.value).toBe('6814,85 EUR');
@@ -137,10 +137,10 @@ describe('buildBilanPdfRows', () => {
 
   it('rend le résultat par événement, signé', () => {
     const row = buildBilanPdfRows(input).find(r =>
-      r.label.startsWith('Tournoi des Arvernes')
+      r.label.startsWith('Tournoi de printemps')
     );
     expect(row?.label).toBe(
-      'Tournoi des Arvernes (+1800,00 EUR / -640,40 EUR)'
+      'Tournoi de printemps (+1800,00 EUR / -640,40 EUR)'
     );
     expect(row?.value).toBe('+1159,60 EUR');
   });
@@ -192,7 +192,7 @@ describe('renderBilanPdf', () => {
 
   it('le fichier contient le club, la saison et la date d’édition', () => {
     const text = readPdf(renderBilanPdf(input));
-    expect(text).toContain('Clermont Hockey Sub');
+    expect(text).toContain('Club des Palmes');
     expect(text).toContain('Bilan de la saison 2025-2026');
     expect(text).toContain('15/06/2026');
     expect(text).toContain('Jean Trésorier');
@@ -209,12 +209,12 @@ describe('renderBilanPdf', () => {
       '1200,00 EUR',
       '1420,50 EUR',
       '780,25 EUR',
-      '2364,85 EUR',
+      '1500,35 EUR',
       '6814,85 EUR',
       '2200,75 EUR',
       '+4614,10 EUR',
       '+2159,25 EUR',
-      'Tournoi des Arvernes',
+      'Tournoi de printemps',
       '+1159,60 EUR',
     ]) {
       expect(text).toContain(expected);
@@ -288,7 +288,7 @@ describe('shareOrDownloadBilanPdf', () => {
     expect(payload?.files).toHaveLength(1);
     expect(payload?.files?.[0]?.name).toBe('bilan-2025-2026-2026-06-15.pdf');
     expect(payload?.files?.[0]?.type).toBe('application/pdf');
-    expect(payload?.title).toContain('Clermont Hockey Sub');
+    expect(payload?.title).toContain('Club des Palmes');
   });
 
   it('télécharge quand le navigateur ne partage pas de fichier', async () => {

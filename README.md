@@ -9,8 +9,8 @@ Water Hockey_). Journal comptable, recettes/dépenses par catégorie, résultat 
 - **Code** : https://github.com/mister-guiiug/miss-uwh
 - Membre de la famille de PWA `miss-*` / `mister-*` (React 19 + Vite + Tailwind v4).
 
-> Conçu à partir d'un classeur réel (`Bilan comptable 2025-2026.xlsx`, club
-> _Clermont Hockey Sub_) : synthèse bilan, journal `Compte`, 24 sous-feuilles de
+> Conçu à partir du classeur de trésorerie d'un petit club : synthèse bilan,
+> journal `Compte`, 24 sous-feuilles de
 > catégories R1–R9 / D1–D13, et l'onglet `Evolution` multi-saisons.
 
 ---
@@ -28,7 +28,7 @@ Donner au **trésorier** d'un petit club un outil aussi souple qu'un tableur mai
 - saisie d'écritures en quelques secondes sur mobile, **solde recalculé en temps réel** ;
 - **bilan de saison automatique** (totaux par catégorie, solde créditeur, résultat
   d'exploitation, trésorerie) — fini les formules cassées ;
-- **suivi par événement** (Tournoi des Arvernes, Buvette, stages, championnat) avec
+- **suivi par événement** (tournoi, buvette, stages, championnat) avec
   résultat net ;
 - **clôture de saison verrouillée** et report du reliquat sur la saison suivante ;
 - **transparence et contrôle** : audit, suppression logique réversible des
@@ -112,12 +112,12 @@ Types : [`src/shared/types/domain.ts`](src/shared/types/domain.ts) · Validation
 - `solde courant(n) = reliquat + Σ montants signés des écritures ≤ n` _(crédit +, débit −)_.
 - `solde créditeur = total recettes (reliquat inclus) − total dépenses` → **égal à la
   trésorerie de clôture** : les écritures **compensées** (gratuité de piscine
-  valorisée en recette ET en dépense, 28 341,50 €) gonflent les deux totaux mais
+  valorisée en recette ET en dépense, 9 000 €) gonflent les deux totaux mais
   **s'annulent** dans le solde.
 - `résultat d'exploitation = recettes − dépenses d'exploitation`, **hors** compensées,
   régularisations et transferts.
-- `résultat d'un événement = recettes − dépenses rattachées` (ex. TDA 2026 : 4 350 −
-  4 064,75).
+- `résultat d'un événement = recettes − dépenses rattachées` (ex. un tournoi : 1 950 −
+  880).
 - Reliquat d'ouverture(N+1) ← solde de clôture(N), reporté explicitement.
 
 ---
@@ -321,14 +321,14 @@ d'exercices avec génération par l'IA configurée, stratégies, arbitres.
 
 ```
 ┌─ Bilan ───────────────┐   ┌─ Journal ─────────────┐   ┌─ Saisie ──────────────┐
-│ Clermont Hockey Sub   │   │ 26 écritures   [+]    │   │ Catégorie [R1 ▾]      │
+│ Club des Palmes       │   │ 26 écritures   [+]    │   │ Catégorie [R1 ▾]      │
 │ ┌─────────┐┌────────┐ │   │ 🔍 …        [Tout ▾]  │   │ Sens: ● Crédit        │
 │ │Recettes ││Dépenses│ │   │ ─────────────────────  │  │ Date [..]  Montant[..] │
-│ │43 499 € ││34 109 €│ │   │ Buvette Stripe +807 € │   │ Libellé [...........] │
-│ └─────────┘└────────┘ │   │   solde 9 390 €       │   │ Mode [Virement ▾]     │
-│ ┌─────────┐┌────────┐ │   │ Bourriches TDA −1200 €│   │ Événement [TDA ▾]     │
-│ │Solde   +││Résultat│ │   │   solde 8 583 €       │   │ Composantes […]       │
-│ │9 390 €  ││7 026 € │ │   │ …                     │   │ 📎 Pièces  [Ajouter]   │
+│ │18 155 € ││12 435 €│ │   │ Buvette Stripe +420 € │   │ Libellé [...........] │
+│ └─────────┘└────────┘ │   │   solde 5 720 €       │   │ Mode [Virement ▾]     │
+│ ┌─────────┐┌────────┐ │   │ Lots tournoi   −500 € │   │ Événement [Tournoi ▾] │
+│ │Solde   +││Résultat│ │   │   solde 5 300 €       │   │ Composantes […]       │
+│ │5 720 €  ││4 220 € │ │   │ …                     │   │ 📎 Pièces  [Ajouter]   │
 │ └─────────┘└────────┘ │   │                       │   │ [Supprimer] [Ajouter] │
 │ Recettes par catégorie│   │                       │   │                       │
 │ Dépenses par catégorie│   └───────────────────────┘   └───────────────────────┘

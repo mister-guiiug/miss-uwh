@@ -13,7 +13,7 @@ const season: Season = {
   startDate: '2025-05-15',
   endDate: '2026-05-15',
   status: 'ouverte',
-  openingBalance: 2364.85,
+  openingBalance: 1500.35,
 };
 
 let seq = 0;
@@ -48,11 +48,11 @@ describe('safeSheetName', () => {
 describe('buildWorkbookSheets', () => {
   it('produit Bilan, Compte, une feuille par catégorie utilisée, Evolution', () => {
     const entries = [
-      entry({ categoryCode: 'R1', sens: 'credit', amount: 647 }),
+      entry({ categoryCode: 'R1', sens: 'credit', amount: 620 }),
       entry({ categoryCode: 'D4', sens: 'debit', amount: 100 }),
     ];
     const sheets = buildWorkbookSheets(
-      'Clermont Hockey Sub',
+      'Club des Palmes',
       season,
       [season],
       entries
@@ -64,8 +64,8 @@ describe('buildWorkbookSheets', () => {
     // L'en-tête sort des `rows` : le socle le rend lui-même, en gras.
     expect(compte.header).toEqual(COMPTE_HEADER);
     expect(compte.rows).toHaveLength(2); // 2 écritures
-    // solde courant final = reliquat + 647 - 100
-    expect(compte.rows[1]![8]).toBe(2911.85);
+    // solde courant final = reliquat + 620 - 100
+    expect(compte.rows[1]![8]).toBe(2020.35);
 
     // Un titre n'est pas un en-tête : Bilan et catégories n'en déclarent pas.
     expect(sheets.find(s => s.name === 'Bilan')!.header).toBeUndefined();
@@ -78,9 +78,9 @@ describe('buildEvolutionRows', () => {
     const histo: Season = {
       ...season,
       label: '2024-2025',
-      summary: { totalRecettes: 49536.46, totalDepenses: 44152.64 },
+      summary: { totalRecettes: 21450.37, totalDepenses: 19875.91 },
     };
     const rows = buildEvolutionRows([histo], []);
-    expect(rows[0]).toEqual(['2024-2025', 49536.46, 44152.64, 5383.82]);
+    expect(rows[0]).toEqual(['2024-2025', 21450.37, 19875.91, 1574.46]);
   });
 });

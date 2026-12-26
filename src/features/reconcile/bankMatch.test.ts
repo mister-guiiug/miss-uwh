@@ -25,18 +25,18 @@ function entry(p: Partial<JournalEntry>): JournalEntry {
 describe('matchBankLines', () => {
   it('apparie par montant signé et date proche, ignore les pointées', () => {
     const entries = [
-      entry({ id: 'a', sens: 'credit', amount: 647, date: '2025-09-10' }),
+      entry({ id: 'a', sens: 'credit', amount: 620, date: '2025-09-10' }),
       entry({ id: 'b', sens: 'debit', amount: 100, date: '2025-09-12' }),
       entry({
         id: 'c',
         sens: 'credit',
-        amount: 647,
+        amount: 620,
         date: '2025-09-10',
         reconciled: true,
       }),
     ];
     const bank: BankLine[] = [
-      { date: '2025-09-11', label: 'VIR', amount: 647 }, // → a (c déjà pointée)
+      { date: '2025-09-11', label: 'VIR', amount: 620 }, // → a (c déjà pointée)
       { date: '2025-09-12', label: 'PRLV', amount: -100 }, // → b
       { date: '2025-09-20', label: 'inconnu', amount: 999 }, // → aucun
     ];
@@ -58,11 +58,11 @@ describe('matchBankLines', () => {
 describe('parseBankCsv', () => {
   it('parse un CSV débit/crédit (FR, séparateur ;)', () => {
     const csv =
-      'Date;Libellé;Débit;Crédit\n10/09/2025;VIR HELLOASSO;;647,00\n12/09/2025;PRLV SG;14,67;';
+      'Date;Libellé;Débit;Crédit\n10/09/2025;VIR HELLOASSO;;620,00\n12/09/2025;PRLV BANQUE;12,47;';
     const lines = parseBankCsv(csv);
     expect(lines).toEqual([
-      { date: '2025-09-10', label: 'VIR HELLOASSO', amount: 647 },
-      { date: '2025-09-12', label: 'PRLV SG', amount: -14.67 },
+      { date: '2025-09-10', label: 'VIR HELLOASSO', amount: 620 },
+      { date: '2025-09-12', label: 'PRLV BANQUE', amount: -12.47 },
     ]);
   });
 

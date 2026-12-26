@@ -356,7 +356,7 @@ const fr = {
   onboarding: {
     subtitle:
       'Le bilan comptable de votre club de Hockey Subaquatique, saison après saison.',
-    clubNamePlaceholder: 'Clermont Hockey Sub',
+    clubNamePlaceholder: 'Club des Palmes',
     startSeason: 'Saison de départ',
     seasonPlaceholder: '2025-2026',
     opening: "Reliquat d'ouverture (€)",
@@ -921,7 +921,7 @@ const en = {
   onboarding: {
     subtitle:
       'The accounting balance for your Underwater Hockey club, season after season.',
-    clubNamePlaceholder: 'Clermont Hockey Sub',
+    clubNamePlaceholder: 'Club des Palmes',
     startSeason: 'Starting season',
     seasonPlaceholder: '2025-2026',
     opening: 'Opening balance (€)',

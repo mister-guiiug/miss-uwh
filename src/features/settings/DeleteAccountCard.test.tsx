@@ -47,7 +47,7 @@ function mount() {
   render(
     <I18nProvider>
       <SocleLabels>
-        <DeleteAccountCard clubName="Clermont Hockey Sub" />
+        <DeleteAccountCard clubName="Club des Palmes" />
       </SocleLabels>
     </I18nProvider>
   );
@@ -92,7 +92,7 @@ describe('supprimer son compte', () => {
     mount();
     const field = openDialog();
 
-    fireEvent.change(field, { target: { value: 'Clermont' } });
+    fireEvent.change(field, { target: { value: 'Club des' } });
     fireEvent.click(confirmButton());
 
     // Rien n'est parti, et la boîte dit POURQUOI plutôt que de rester inerte.
@@ -109,7 +109,7 @@ describe('supprimer son compte', () => {
     const field = openDialog();
 
     fireEvent.change(field, {
-      target: { value: '  clermont hockey sub  ' }, // casse et espaces tolérées
+      target: { value: '  club des palmes  ' }, // casse et espaces tolérées
     });
     fireEvent.click(confirmButton());
 
@@ -126,7 +126,7 @@ describe('supprimer son compte', () => {
     mount();
     const field = openDialog();
 
-    fireEvent.change(field, { target: { value: 'Clermont Hockey Sub' } });
+    fireEvent.change(field, { target: { value: 'Club des Palmes' } });
     fireEvent.click(confirmButton());
 
     await waitFor(() =>
@@ -148,7 +148,7 @@ describe('supprimer son compte', () => {
     mount();
     const field = openDialog();
 
-    fireEvent.change(field, { target: { value: 'Clermont Hockey Sub' } });
+    fireEvent.change(field, { target: { value: 'Club des Palmes' } });
     fireEvent.click(confirmButton());
 
     await waitFor(() =>
@@ -165,7 +165,7 @@ describe('supprimer son compte', () => {
     mount();
     const field = openDialog();
 
-    fireEvent.change(field, { target: { value: 'Clermont Hockey Sub' } });
+    fireEvent.change(field, { target: { value: 'Club des Palmes' } });
     fireEvent.click(confirmButton());
 
     await waitFor(() =>
