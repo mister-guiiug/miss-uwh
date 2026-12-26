@@ -22,7 +22,7 @@ sécurité est appliquée ici**, jamais par le client.
    - **Manuel** (premier amorçage ou hors CI) :
      ```bash
      supabase link --project-ref <ref>
-     supabase db push
+     supabase db push --remote
      ```
 3. **Storage** : créer un bucket **privé** nommé `justificatifs`, puis ré‑exécuter le
    bloc de politiques storage de `0002_rls.sql` (il ne s'active que si le bucket
