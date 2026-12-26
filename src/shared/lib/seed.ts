@@ -337,7 +337,7 @@ export function createInitialData(): AppData {
     mk(sid, {
       categoryCode: 'D-COMP',
       date: '2026-06-30',
-      label: 'Location piscine municipale (gratuité)',
+      label: 'Location de la piscine (gratuité)',
       sens: 'debit',
       amount: 9000,
       method: 'autre',
