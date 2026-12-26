@@ -22,7 +22,7 @@
     "type-check:7": "pwa-typecheck-7",
     "icons": "pwa-icons --source public/icons/icon.svg --out public/icons --sizes 192,512 --no-apple",
     "icons:maskable": "node scripts/generate-maskable.mjs",
-    "supabase:push": "supabase db push",
+    "supabase:push": "supabase db push --remote",
     "supabase:link": "supabase link",
     "supabase:types": "supabase gen types typescript --linked > src/backend/database.types.ts",
     "prepare": "husky || true"
